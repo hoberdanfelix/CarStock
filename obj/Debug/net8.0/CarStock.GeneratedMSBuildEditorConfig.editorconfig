@@ -1,0 +1,151 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = CarStock
+build_property.RootNamespace = CarStock
+build_property.ProjectDir = /home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = /home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock
+build_property._RazorSourceGeneratorDebug = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Cliente/Criar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2xpZW50ZS9Dcmlhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Cliente/Deletar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2xpZW50ZS9EZWxldGFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Cliente/Editar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2xpZW50ZS9FZGl0YXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Cliente/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2xpZW50ZS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Concessionaria/Criar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ29uY2Vzc2lvbmFyaWEvQ3JpYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Concessionaria/Deletar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ29uY2Vzc2lvbmFyaWEvRGVsZXRhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Concessionaria/Editar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ29uY2Vzc2lvbmFyaWEvRWRpdGFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Concessionaria/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ29uY2Vzc2lvbmFyaWEvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Fabricante/Criar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRmFicmljYW50ZS9Dcmlhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Fabricante/Deletar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRmFicmljYW50ZS9EZWxldGFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Fabricante/Editar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRmFicmljYW50ZS9FZGl0YXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Fabricante/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRmFicmljYW50ZS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Login/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTG9naW4vSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Vycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Usuario/Criar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVXN1YXJpby9Dcmlhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Usuario/Deletar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVXN1YXJpby9EZWxldGFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Usuario/Editar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVXN1YXJpby9FZGl0YXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Usuario/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVXN1YXJpby9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Veiculo/Criar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVmVpY3Vsby9Dcmlhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Veiculo/Deletar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVmVpY3Vsby9EZWxldGFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Veiculo/Editar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVmVpY3Vsby9FZGl0YXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Veiculo/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVmVpY3Vsby9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Venda/Criar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVmVuZGEvQ3JpYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Venda/Deletar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVmVuZGEvRGVsZXRhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Venda/Editar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVmVuZGEvRWRpdGFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Venda/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVmVuZGEvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/hoberdan/Área de Trabalho/Desafio Intelectah/Desafio/CarStock/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-ry2jfdhjcu

@@ -1,0 +1,82 @@
+@model List<Veiculo>
+@{
+    ViewData["Title"] = "Lista de Veiculos";
+}
+
+<div class="text-center">
+
+  @if(TempData["MensagemSucesso"] != null)
+  {
+    <div class="alert alert-success" role="alert">
+        <button type="button" class="btn btn-danger btn-sm close-alert" arial-label="close">X</button>
+        @TempData["MensagemSucesso"]
+    </div>
+  }
+
+    @if(TempData["MensagemErro"] != null)
+  {
+    <div class="alert alert-danger" role="alert">
+      <button type="button" class="btn btn-danger btn-sm close-alert" arial-label="close">X</button>
+      @TempData["MensagemErro"]
+    </div>
+  }
+
+  <h1>Lista de Veiculos</h1>
+
+    <div class="d-flex justify-content-center mb-4">
+        <form asp-controller="Veiculo" asp-action="Index" method="get">
+            <div class="input-group">
+                <input type="text" name="busca" class="form-control" placeholder="Buscar por modelo ou fabricante...">
+                <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+            </div>
+        </form>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Modelo</th>
+          <th scope="col">Fabricante</th>
+          <th scope="col">Ano Fabricação</th>
+          <th scope="col">Preco</th>
+          <th scope="col">Tipo do Veiculo</th>
+          <th scope="col">Descrição</th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @if(Model != null && Model.Any())
+        {
+            foreach(var veiculo in Model)
+            {
+              <tr>
+                  <th scope="row">@veiculo.VeiculoID</th>
+                  <td>@veiculo.Modelo</td>
+                  <td>@veiculo.Fabricante.Nome</td> 
+                  <td>@veiculo.AnoFabricacao</td>
+                  <td>@veiculo.Preco</td>
+                  <td>@veiculo.TipoVeiculo</td>
+                  <td>@veiculo.Descricao</td>
+                  <td>
+                      <a class="btn btn-primary" role="button" asp-controller="Veiculo" asp-action="Editar" asp-route-id="@veiculo.VeiculoID">Editar</a>
+                      <a class="btn btn-danger" role="button" asp-controller="Veiculo" asp-action="Deletar" asp-route-id="@veiculo.VeiculoID">Deletar</a>
+                  </td>
+              </tr>
+            }
+        }
+        else
+        {
+          <tr>
+              <td colspan="5">Nenhum Veiculo cadastrado.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="d-grid gap-2 d-md-block">
+        <a class="btn btn-primary" role="button" asp-controller="Veiculo" asp-action="Criar">
+          Adicionar
+        </a>
+    </div>
+</div>

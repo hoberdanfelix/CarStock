@@ -1,0 +1,38 @@
+@model Fabricante
+@{
+    ViewData["Title"] = "Editar Fabricante";
+}
+
+<div>
+  <h1 class="text-center">Editar Fabricante</h1>
+    <form asp-controller="Fabricante" asp-action="Alterar" method="post">
+
+        <input type="hidden" asp-for="FabricanteID" />
+        <div class="mb-3">
+            <label for="nome" class="form-label">Nome</label>
+            <input type="text" asp-for="Nome" class="form-control" placeholder="Nome">
+            @Html.ValidationMessageFor(x => x.Nome)
+        </div>
+        <div class="mb-3">
+            <label for="PaisOrigem" class="form-label">País Origem</label>
+            <input type="text" asp-for="PaisOrigem" class="form-control" id="PaisOrigem" placeholder="Brasil">
+            @Html.ValidationMessageFor(x => x.PaisOrigem)
+        </div>
+        <div class="mb-3">
+            <label for="AnoFundacao" class="form-label">Ano Fundação</label>
+            <input type="text" asp-for="AnoFundacao" class="form-control" id="AnoFundacao" placeholder="2000">
+            @Html.ValidationMessageFor(x => x.AnoFundacao)
+        </div>
+        <div class="mb-3">
+            <label for="Website" class="form-label">Website</label>
+            <input type="text" asp-for="Website" class="form-control" id="Website" placeholder="www.fabricante.com">
+            @Html.ValidationMessageFor(x => x.Website)
+        </div>
+
+        <a class="btn btn-secondary btn-block" role="button" asp-controller="Fabricante" asp-action="Index">Voltar</a>
+        <button type="submit" class="btn btn-primary">Alterar</button>
+        
+    </form>
+</div>
+
+

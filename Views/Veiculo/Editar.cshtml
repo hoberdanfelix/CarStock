@@ -1,0 +1,42 @@
+@model Veiculo
+@{
+    ViewData["Title"] = "Editar Veiculo";
+}
+
+<div>
+    <h1 class="text-center">Editar Veiculo</h1>
+
+    <form asp-controller="Veiculo" asp-action="Alterar" method="post">
+
+        <input type="hidden" asp-for="VeiculoID" />
+        <div class="mb-3">
+            <label for="Modelo" class="form-label">Modelo</label>
+            <input type="text" asp-for="Modelo" class="form-control" placeholder="Gol 1.0">
+            @Html.ValidationMessageFor(x => x.Modelo)
+        </div>
+        <div class="mb-3">
+            <label for="AnoFabricacao" class="form-label">Ano de Fabricação</label>
+            <input type="text" asp-for="AnoFabricacao" class="form-control" placeholder="2020">
+            @Html.ValidationMessageFor(x => x.AnoFabricacao)
+        </div>
+        <div class="mb-3">
+            <label for="Preco" class="form-label">Preço</label>
+            <input type="number" asp-for="Preco" class="form-control" id="Preco" placeholder="R$ 50.000,00">
+            @Html.ValidationMessageFor(x => x.Preco)
+        </div>
+        <div class="mb-3">
+            <label for="TipoVeiculo" class="form-label">Tipo do Veiculo</label>
+            <select asp-for="TipoVeiculo" class="form-control" asp-items="Html.GetEnumSelectList<CarStock.Models.TipoVeiculo>()"></select>
+            @Html.ValidationMessageFor(x => x.TipoVeiculo)
+        </div>
+        <div class="mb-3">
+            <label for="Descricao" class="form-label">Descricao</label>
+            <input type="text" asp-for="Descricao" class="form-control" placeholder="2020">
+            @Html.ValidationMessageFor(x => x.Descricao)
+        </div>
+
+        <a class="btn btn-secondary btn-block" role="button" asp-controller="Veiculo" asp-action="Index">Voltar</a>
+        <button type="submit" class="btn btn-primary">Alterar</button>
+        
+    </form>
+</div>

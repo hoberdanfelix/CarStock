@@ -1,0 +1,35 @@
+@model Usuario
+@{
+    ViewData["Title"] = "Cadastrar Usuários";
+}
+
+<div>
+    <h1 class="text-center">Cadastrar Usuário</h1>
+
+    <form asp-controller="Usuario" asp-action="Criar" method="post">
+        <div class="mb-3">
+            <label for="NomeUsuario" class="form-label">Nome Usuario</label>
+            <input type="text" asp-for="NomeUsuario" class="form-control" placeholder="Nome do usuario">
+            @Html.ValidationMessageFor(x => x.NomeUsuario)
+        </div>
+        <div class="mb-3">
+            <label for="senha" class="form-label">Senha</label>
+            <input type="password" asp-for="Senha" class="form-control" placeholder="Digite a senha">
+            @Html.ValidationMessageFor(x => x.Senha)
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" asp-for="Email" class="form-control" placeholder="email@exemplo.com">
+            @Html.ValidationMessageFor(x => x.Email)
+        </div>
+        <div class="mb-3">
+            <label for="nivelAcesso" class="form-label">Nível de Acesso</label>
+            <select asp-for="NivelAcesso" class="form-control" asp-items="Html.GetEnumSelectList<CarStock.Models.NivelAcesso>()"></select>
+            @Html.ValidationMessageFor(x => x.NivelAcesso)
+        </div>
+
+        <a class="btn btn-secondary btn-block" role="button" asp-controller="Usuario" asp-action="Index">Voltar</a>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        
+    </form>
+</div>

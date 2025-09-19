@@ -1,0 +1,30 @@
+@model Cliente
+@{
+    ViewData["Title"] = "Cadastrar Clientes";
+}
+
+<div>
+  <h1 class="text-center">Cadastrar Clientes</h1>
+
+    <form asp-controller="Cliente" asp-action="Criar" method="post">
+        <div class="mb-3">
+            <label for="nome" class="form-label">Nome</label>
+            <input type="text" asp-for="Nome" class="form-control" placeholder="Nome">
+            @Html.ValidationMessageFor(x => x.Nome)
+        </div>
+        <div class="mb-3">
+            <label for="CPF" class="form-label">CPF</label>
+            <input type="text" asp-for="CPF" class="form-control" id="CPF" placeholder="999.999.999-99">
+            @Html.ValidationMessageFor(x => x.CPF)
+        </div>
+        <div class="mb-3">
+            <label for="telefone" class="form-label">Telefone</label>
+            <input type="text" asp-for="Telefone" class="form-control" id="Telefone" placeholder="(81)99999-9999">
+            @Html.ValidationMessageFor(x => x.Telefone)
+        </div>
+
+        <a class="btn btn-secondary btn-block" role="button" asp-controller="Cliente" asp-action="Index">Voltar</a>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        
+    </form>
+</div>

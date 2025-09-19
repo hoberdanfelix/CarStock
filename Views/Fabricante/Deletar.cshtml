@@ -1,0 +1,17 @@
+@model Fabricante
+@{
+    ViewData["Title"] = "Deletar Fabricante";
+}
+
+<div class="text-center">
+  <h1>Deletar Fabricante</h1>
+    <h2>Tem certeza que deseja deletar este Fabricante (@Model.Nome)?</h2>
+
+    <div class="d-grid gap-2 d-md-block">
+        <a class="btn btn-secondary" role="button" asp-controller="Fabricante" asp-action="Index">Cancelar</a>
+        <a class="btn btn-danger" role="button" asp-route-id="@Model.FabricanteID" asp-controller="Fabricante" asp-action="Apagar">Deletar</a>
+    </div>
+
+</div>
+
+

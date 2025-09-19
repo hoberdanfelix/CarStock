@@ -1,0 +1,175 @@
+﻿@using Newtonsoft.Json;
+@{
+    ViewData["Title"] = "Dashboard";
+    var vendasMensaisJson = JsonConvert.SerializeObject(ViewBag.VendasMensais);
+    var vendasPorTipoJson = JsonConvert.SerializeObject(ViewBag.VendasPorTipo);
+    var totalVeiculos = ViewBag.TotalVeiculos;
+    var totalClientes = ViewBag.TotalClientes;
+    var totalConcessionarias = ViewBag.TotalConcessionarias;
+    var totalUsuarios = ViewBag.TotalUsuarios;
+    var totalVendas = ViewBag.TotalVendas;
+}
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Dashboard</h1>
+
+    <div class="row text-center justify-content-center">
+        <div class="col-md-2">
+            <div class="card shadow-sm border-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Veículos</h5>
+                    <p class="display-6">@totalVeiculos</p>
+                    <a class="btn btn-primary btn-sm" asp-controller="Veiculo" asp-action="Index">Ver</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="card shadow-sm border-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Clientes</h5>
+                    <p class="display-6">@totalClientes</p>
+                    <a class="btn btn-success btn-sm" asp-controller="Cliente" asp-action="Index">Ver</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="card shadow-sm border-info mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Concessionárias</h5>
+                    <p class="display-6">@totalConcessionarias</p>
+                    <a class="btn btn-info btn-sm" asp-controller="Concessionaria" asp-action="Index">Ver</a>
+                </div>
+            </div>
+            </div>
+
+        <div class="col-md-2">
+            <div class="card shadow-sm border-warning mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Usuários</h5>
+                    <p class="display-6">@totalUsuarios</p>
+                    <a class="btn btn-warning btn-sm" asp-controller="Usuario" asp-action="Index">Ver</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="card shadow-sm border-danger mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Vendas</h5>
+                    <p class="display-6">@totalVendas</p>
+                    <a class="btn btn-danger btn-sm" asp-controller="Venda" asp-action="Index">Ver</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <hr class="my-4">
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <h3 class="text-center">Vendas por Tipo de Veículo</h3>
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <canvas id="vendasPorTipoChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <h3 class="text-center">Vendas Mensais (2025)</h3>
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <canvas id="vendasMensaisChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Gráfico de Vendas por Tipo de Veículo
+            var ctxPorTipo = document.getElementById('vendasPorTipoChart').getContext('2d');
+            var vendasDataPorTipo = @Html.Raw(vendasPorTipoJson);
+            var labelsPorTipo = vendasDataPorTipo.map(item => item.TipoVeiculo);
+            var dataPorTipo = vendasDataPorTipo.map(item => item.Quantidade);
+            var backgroundColors = [
+                'rgba(255, 99, 132, 0.6)',
+                'rgba(54, 162, 235, 0.6)',
+                'rgba(255, 206, 86, 0.6)',
+                'rgba(75, 192, 192, 0.6)',
+                'rgba(153, 102, 255, 0.6)',
+                'rgba(255, 159, 64, 0.6)'
+            ];
+
+            new Chart(ctxPorTipo, {
+                type: 'pie',
+                data: {
+                    labels: labelsPorTipo,
+                    datasets: [{
+                        label: 'Vendas',
+                        data: dataPorTipo,
+                        backgroundColor: backgroundColors,
+                        borderColor: backgroundColors.map(color => color.replace('0.6', '1')),
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let total = context.dataset.data.reduce((sum, val) => sum + val, 0);
+                                    let value = context.raw;
+                                    let percentage = ((value / total) * 100).toFixed(2);
+                                    return `${context.label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Gráfico de Vendas Mensais
+            var ctxMensal = document.getElementById('vendasMensaisChart').getContext('2d');
+            var vendasDataMensais = @Html.Raw(vendasMensaisJson);
+            var meses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+            var labelsMensais = vendasDataMensais.map(item => meses[item.Mes - 1]);
+            var dataMensais = vendasDataMensais.map(item => item.Quantidade);
+            
+            new Chart(ctxMensal, {
+                type: 'bar',
+                data: {
+                    labels: labelsMensais,
+                    datasets: [{
+                        label: 'Vendas',
+                        data: dataMensais,
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,59 @@
+@model Concessionaria
+@{
+    ViewData["Title"] = "Editar Concessionaria";
+}
+
+<div>
+  <h1 class="text-center">Editar Concessionaria</h1>
+
+    <form asp-controller="Concessionaria" asp-action="Alterar" method="post">
+    
+        <input type="hidden" asp-for="ConcessionariaID" />
+        <div class="mb-3">
+            <label for="nome" class="form-label">Nome</label>
+            <input type="text" asp-for="Nome" class="form-control" placeholder="Nome">
+            @Html.ValidationMessageFor(x => x.Nome)
+        </div>
+        <div class="mb-3">
+            <label for="Endereco" class="form-label">Endereco</label>
+            <input type="text" asp-for="Endereco" class="form-control" id="Endereco" placeholder="Rua ABC, 123">
+            @Html.ValidationMessageFor(x => x.Endereco)
+        </div>
+        <div class="mb-3">
+            <label for="Cidade" class="form-label">Cidade</label>
+            <input type="text" asp-for="Cidade" class="form-control" id="Cidade" placeholder="Recife">
+            @Html.ValidationMessageFor(x => x.Telefone)
+        </div>
+            <div class="mb-3">
+            <label for="Estado" class="form-label">Estado</label>
+            <input type="text" asp-for="Estado" class="form-control" placeholder="Pernambuco">
+            @Html.ValidationMessageFor(x => x.Estado)
+        </div>
+        <div class="mb-3">
+            <label for="CEP" class="form-label">CEP</label>
+            <input type="text" asp-for="CEP" class="form-control" id="CEP" placeholder="12345-678">
+            @Html.ValidationMessageFor(x => x.CEP)
+        </div>
+        <div class="mb-3">
+            <label for="CapacidadeMaximaVeiculos" class="form-label">Telefone</label>
+            <input type="text" asp-for="Telefone" class="form-control" id="Telefone" placeholder="(81)99999-9999">
+            @Html.ValidationMessageFor(x => x.Telefone)
+        </div>
+            <div class="mb-3">
+            <label for="Email" class="form-label">Email</label>
+            <input type="text" asp-for="Email" class="form-control" id="Email" placeholder="concessionaria@gmail.com">
+            @Html.ValidationMessageFor(x => x.Email)
+        </div>
+        <div class="mb-3">
+            <label for="CapacidadeMaximaVeiculos" class="form-label">Capacidade Máxima</label>
+            <input type="number" asp-for="CapacidadeMaximaVeiculos" class="form-control" id="CapacidadeMaximaVeiculos" placeholder="100">
+            @Html.ValidationMessageFor(x => x.CapacidadeMaximaVeiculos)
+        </div>
+
+        <a class="btn btn-secondary btn-block" role="button" asp-controller="Concessionaria" asp-action="Index">Voltar</a>
+        <button type="submit" class="btn btn-primary">Alterar</button>
+        
+    </form>
+</div>
+
+

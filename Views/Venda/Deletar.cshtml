@@ -1,0 +1,19 @@
+@model Venda
+@{
+    ViewData["Title"] = "Deletar Venda";
+}
+
+<div class="text-center">
+    <h1>Deletar Venda</h1>
+    <h2>
+        Tem certeza que deseja deletar a venda do veículo 
+        <strong>@Model.Veiculo?.Modelo</strong> 
+        para o cliente 
+        <strong>@Model.Cliente?.Nome</strong>?
+    </h2>
+
+    <div class="d-grid gap-2 d-md-block">
+        <a class="btn btn-secondary" role="button" asp-controller="Venda" asp-action="Index">Cancelar</a>
+        <a class="btn btn-danger" role="button" asp-route-id="@Model.VendaID" asp-controller="Venda" asp-action="Apagar">Deletar</a>
+    </div>
+</div>

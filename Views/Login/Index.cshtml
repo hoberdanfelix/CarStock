@@ -1,0 +1,29 @@
+@model CarStock.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-5" style="max-width:400px;">
+    <h2 class="text-center mb-4">Login</h2>
+
+    @if (TempData["MensagemErro"] != null)
+    {
+        <div class="alert alert-danger">@TempData["MensagemErro"]</div>
+    }
+
+    <form asp-action="Index" method="post">
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+            @Html.ValidationMessageFor(x => x.Email)
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Senha" class="form-label"></label>
+            <input asp-for="Senha" class="form-control" type="password"/>
+            @Html.ValidationMessageFor(x => x.Senha)
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Entrar</button>
+    </form>
+</div>

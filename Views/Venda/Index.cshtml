@@ -1,0 +1,75 @@
+@model List<Venda>
+@{
+    ViewData["Title"] = "Lista de Vendas";
+}
+
+<div class="text-center">
+
+  @if(TempData["MensagemSucesso"] != null)
+  {
+    <div class="alert alert-success" role="alert">
+        <button type="button" class="btn btn-danger btn-sm close-alert" arial-label="close">X</button>
+        @TempData["MensagemSucesso"]
+    </div>
+  }
+
+    @if(TempData["MensagemErro"] != null)
+  {
+    <div class="alert alert-danger" role="alert">
+      <button type="button" class="btn btn-danger btn-sm close-alert" arial-label="close">X</button>
+      @TempData["MensagemErro"]
+    </div>
+  }
+
+  <h1>Lista de Vendas</h1>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Veiculo</th>
+          <th scope="col">Concessionaria</th>
+          <th scope="col">Cliente</th>
+          <th scope="col">Vendedor</th>
+          <th scope="col">Data Venda</th>
+          <th scope="col">Preco Venda</th>
+          <th scope="col">Protocolo</th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @if(Model != null && Model.Any())
+        {
+            @foreach(var venda in Model)
+            {
+              <tr>
+                  <th scope="row">@venda.VendaID</th>
+                  <td>@venda.Veiculo?.Modelo</td>
+                  <td>@venda.Concessionaria?.Nome</td>
+                  <td>@venda.Cliente?.Nome</td>
+                  <td>@venda.Usuario?.NomeUsuario</td>
+                  <td>@venda.DataVenda.ToString("dd/MM/yyyy")</td>
+                  <td>@venda.PrecoVenda.ToString("C")</td>
+                  <td>@venda.ProtocoloVenda</td>
+                  <td>
+                      <a class="btn btn-primary" role="button" asp-controller="Venda" asp-action="Editar" asp-route-id="@venda.VendaID">Editar</a>
+                      <a class="btn btn-danger" role="button" asp-controller="Venda" asp-action="Deletar" asp-route-id="@venda.VendaID">Deletar</a>
+                  </td>
+              </tr>
+            }
+        }
+        else
+        {
+          <tr>
+              <td colspan="9">Nenhuma Venda cadastrada.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="d-grid gap-2 d-md-block">
+        <a class="btn btn-primary" role="button" asp-controller="Venda" asp-action="Criar">
+          Adicionar
+        </a>
+    </div>
+</div>

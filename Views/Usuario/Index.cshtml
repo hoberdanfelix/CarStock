@@ -1,0 +1,69 @@
+@model List<Usuario>
+@{
+    ViewData["Title"] = "Lista de Usuarios";
+}
+
+<div class="text-center">
+
+  @if(TempData["MensagemSucesso"] != null)
+  {
+    <div class="alert alert-success" role="alert">
+        <button type="button" class="btn btn-danger btn-sm close-alert" arial-label="close">X</button>
+        @TempData["MensagemSucesso"]
+    </div>
+  }
+
+    @if(TempData["MensagemErro"] != null)
+  {
+    <div class="alert alert-danger" role="alert">
+      <button type="button" class="btn btn-danger btn-sm close-alert" arial-label="close">X</button>
+      @TempData["MensagemErro"]
+    </div>
+  }
+
+  <h1>Lista de Usuarios</h1>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Nome do Usuario</th>
+          <th scope="col">Email</th>
+          <th scope="col">Nível de Acesso</th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @if(Model != null && Model.Any())
+        {
+            foreach(var usuario in Model)
+            {
+              <tr>
+                  <th scope="row">@usuario.UsuarioID</th>
+                  <td>@usuario.NomeUsuario</td>
+                  <td>@usuario.Email</td>
+                  <td>@usuario.NivelAcesso</td>
+                  <td>
+                      <a class="btn btn-primary" role="button" asp-controller="Usuario" asp-action="Editar" asp-route-id="@usuario.UsuarioID">Editar</a>
+                      <a class="btn btn-danger" role="button" asp-controller="Usuario" asp-action="Deletar" asp-route-id="@usuario.UsuarioID">Deletar</a>
+                  </td>
+              </tr>
+            }
+        }
+        else
+        {
+          <tr>
+              <td colspan="5">Nenhum usuario cadastrado.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="d-grid gap-2 d-md-block">
+        <a class="btn btn-primary" role="button" asp-controller="Usuario" asp-action="Criar">
+          Adicionar
+        </a>
+    </div>
+</div>
+
+
